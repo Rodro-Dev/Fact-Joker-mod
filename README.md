@@ -1,55 +1,55 @@
 # Fact Joker
 
-Mod para **Balatro** que añade un único Joker legendario.
+A legendary Joker for **Balatro** that turns your current Mult into its factorial!
 
-## Dependencias
+## Features
 
-- **Steamodded**: framework con el que se registra el Joker.
-- **Amulet**: dependencia requerida para el manejo de números grandes.
+- **Name:** Fact Joker
+- **Rarity:** Legendary
+- **Effect:** At the end of a played hand, transforms your current Mult into its factorial.
+- **Activation:** Only activates during Boss Blinds.
+- **Activation message:** `Fact!`
+- **Availability:** Can only be obtained through the Soul Spectral Card.
 
-Ambos deben estar instalados y habilitados.
+### Effect Example
 
-## Efecto
+If your current Mult is 5:
 
-Al final de la evaluación de una mano, si la ciega actual es una **Ciega Jefe**, Fact Joker transforma el Mult actual en su factorial y muestra el mensaje **“Fact!”**.
+\[
+5! = 5 \times 4 \times 3 \times 2 \times 1 = 120
+\]
 
-- Rareza: Legendario (`rarity = 4`).
-- **Sin precio configurado**: no se compra en la tienda.
-- Se obtiene mediante la carta espectral **Soul**, como los demás Jokers legendarios.
-- No se activa en ciegas normales, pequeñas ni grandes.
-- No es compatible con Blueprint, para evitar aplicar el factorial dos veces por copia.
-- Admite Mult no negativo, incluidos valores decimales mediante la función Gamma.
-- No tiene un tope artificial como `170!` o `1e300`; usa `to_big()` cuando está disponible para operar con números grandes. El límite efectivo depende de la representación numérica que proporcione Amulet.
+Your Mult becomes **120**.
 
-## Instalación
+## Requirements
 
-1. Instala **Steamodded** y **Amulet**.
-2. Copia la carpeta `FactJoker` completa dentro de `Balatro/Mods/`.
-3. Inicia o reinicia Balatro.
+- [Balatro](https://store.steampowered.com/app/2379780/Balatro/)
+- [Steamodded](https://github.com/Steamodded/smods)
+- [Amulet](https://github.com/MathIsFun0/Amulet)
 
-La estructura debe quedar así:
+## Installation
+
+1. Download the latest release.
+2. Extract the `FactJoker` folder.
+3. Place it inside your Balatro `Mods` folder.
+4. Launch Balatro.
+
+Your folder structure should look like this:
 
 ```text
 Balatro/
 └── Mods/
     └── FactJoker/
-        ├── manifest.json
         ├── main.lua
-        ├── README.md
-        └── assets/
-            ├── 1x/fact_joker.png
-            └── 2x/fact_joker.png
+        ├── assets/
+        └── README.md
 ```
 
-## Reemplazar el sprite
+## Credits
 
-Los PNG incluidos son marcadores transparentes para que puedas sustituirlos por tu arte:
+- Created by: **Rodro-Dev**
+- Framework: Steamodded
+- Special thanks to the Balatro modding community.
 
-- `assets/1x/fact_joker.png`: 71 × 95 píxeles.
-- `assets/2x/fact_joker.png`: 142 × 190 píxeles.
-
-Mantén esos nombres y dimensiones al reemplazarlos. El Joker usa la posición `{ x = 0, y = 0 }` del atlas, así que cada PNG debe contener un único sprite.
-
-## Nota técnica
-
-El efecto se ejecuta en `context.final_scoring_step`, usa el Mult vigente en `context.mult` y devuelve la diferencia necesaria para establecer el resultado como su factorial. La parte entera del factorial se calcula mediante multiplicaciones sucesivas con el tipo numérico grande de Amulet (`to_big()` cuando está expuesto).
+## License
+See the repository's license for usage and distribution terms.
